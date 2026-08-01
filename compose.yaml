@@ -10,6 +10,7 @@ services:
     volumes:
       - ./pgdata:/var/lib/postgresql/data
       - ./init-scripts:/docker-entrypoint-initdb.d
+      - ./data:/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U admin -d chicago_incidents"]
       interval: 10s
